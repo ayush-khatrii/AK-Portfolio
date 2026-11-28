@@ -1,4 +1,5 @@
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/providers";
 import { Toaster } from "@/components/ui/sonner";
@@ -54,6 +55,7 @@ export default async function RootLayout({
           </div>
           <Toaster position="top-center" />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
