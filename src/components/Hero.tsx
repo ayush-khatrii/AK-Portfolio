@@ -49,18 +49,7 @@ export default function Hero() {
       <Reveal className="relative grid gap-3 py-4 sm:gap-5  lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-8">
         <div className="min-w-0">
           <div className="space-y-2 sm:space-y-3">
-            <Badge
-              variant="outline"
-              className="gap-2 rounded-full py-1 pl-2 pr-3 font-mono text-sm font-normal uppercase tracking-wider text-muted-foreground"
-            >
-              <span className="relative flex size-1.5">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary/60 motion-reduce:animate-none" />
-                <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
-              </span>
-              Open to opportunities
-            </Badge>
-
-            <h1
+           <h1
               id="hero-title"
               className="silver-type w-fit max-w-full pb-[0.08em] text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.045em] sm:text-5xl md:text-6xl"
             >
