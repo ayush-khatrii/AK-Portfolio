@@ -18,12 +18,30 @@ export default function Hero() {
       >
         <div className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_52%,transparent)]">
           <NeonGlyphs
-            characters="0123456789ABCDEF"
-            tilt={60}
-            perspective={70}
-            depth={4}
-            opacity={0.92}
-            dpr={1.5}
+               colors={["#a6f3fa","#ea6fe0","#6fd6f7","#d351b6","#5aaef0"]}
+               cellSize={16}
+               depth={4}
+               tilt={60}
+               turn={0}
+               perspective={70}
+               sway={0.5}
+               density={0.1}
+               speed={0.15}
+               trails={0.25}
+               glow={0.75}
+               scramble={0.5}
+               fade={0.75}
+               aberration={0.5}
+               mouseInteraction
+               burstOnClick
+               characters="0123456789ABCDEF"
+               rotation={0}
+               flicker={0.5}
+               brightness={1}
+               variation={0}
+               opacity={0.92}
+               intro
+               lightMode={false}
           />
         </div>
       </div>
