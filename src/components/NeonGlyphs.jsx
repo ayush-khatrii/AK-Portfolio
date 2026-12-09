@@ -457,7 +457,7 @@ const NeonGlyphs = ({
   burstOnClick = true,
   lightMode = false,
   paused = false,
-  dpr,
+  dpr = /** @type {number | undefined} */ (undefined),
   className = '',
   ...rest
 }) => {
