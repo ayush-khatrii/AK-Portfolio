@@ -3,7 +3,7 @@ import { aboutContent } from "@/constants";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import SocialLinks from "@/components/SocialLinks";
-import ShapeWaves from "@/components/ShapeWaves";
+import NeonGlyphs from "@/components/NeonGlyphs";
 import Reveal from "@/components/Reveal";
 
 export default function Hero() {
@@ -12,37 +12,19 @@ export default function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-[calc(100svh-6rem)] flex-col pb-8 sm:pb-6"
     >
-      {/* Mobile starts at the navbar bottom (56px + borders, plus 12px at sm).
-          Desktop follows the same content width and top spacing as other sections. */}
-      <div aria-hidden="true" className="relative left-1/2 mt-[calc(3.5rem+2px-6rem)] min-h-[300px] w-screen -translate-x-1/2 flex-1 overflow-hidden sm:mt-[calc(4.25rem+2px-6rem)] md:left-auto md:mt-0 md:w-full md:translate-x-0">
-        <div className="absolute inset-0 opacity-45 [mask-image:linear-gradient(to_bottom,black_85%,transparent)] md:[mask-image:linear-gradient(to_bottom,transparent,black_10%,black_85%,transparent)]">
-          <ShapeWaves
-            shapes="mixed"
-            cellSize={10}
-            dotSize={0.65}
-            color="#a6a6a6"
-            hoverColor="#ffffff"
-            backgroundColor="#050505"
-            speed={1}
-            scale={1}
-            contrast={1}
-            brightness={0.4}
-            flow={0}
-            direction={0}
-            fade={0.25}
-            interactive
-            splashRadius={40}
-            splashStrength={0.4}
-            glow={0.35}
-            intro
-            introDuration={1.6}
-            paused={false}
+      <div
+        aria-hidden="true"
+        className="hero-glyph-field relative left-1/2 mt-[calc(3.5rem+2px-6rem)] min-h-[260px] w-screen flex-1 -translate-x-1/2 overflow-hidden sm:mt-[calc(4.25rem+2px-6rem)] md:left-auto md:mt-0 md:w-full md:translate-x-0"
+      >
+        <div className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_52%,transparent)]">
+          <NeonGlyphs
+            characters="0123456789ABCDEF"
+            tilt={60}
+            perspective={70}
+            depth={4}
+            opacity={0.92}
+            dpr={1.5}
           />
-        </div>
-        <div className="pointer-events-none absolute inset-0 grid place-items-center bg-[radial-gradient(ellipse_at_center,var(--background)_0%,transparent_70%)]">
-          <span className="silver-type pb-[0.08em] pr-[0.08em] text-[clamp(9rem,27vw,17rem)] leading-none font-semibold tracking-[-0.08em]">
-            ak
-          </span>
         </div>
       </div>
 

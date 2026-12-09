@@ -25,7 +25,7 @@ export const aboutInfo = [
     value: "ayushkhatri.in",
     href: "https://ayushkhatri.in",
   },
-  { icon: "location", label: "Location", value: "India 🇮🇳" },
+  { icon: "location", label: "Location", value: "India" },
   { icon: "role", label: "Role", value: "Full-Stack Developer" },
 ];
 
