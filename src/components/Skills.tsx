@@ -31,7 +31,7 @@ import {
   ClaudeIcon,
 } from "@dev.icons/react/mono";
 import { skills } from "@/constants";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 
@@ -69,17 +69,15 @@ function SkillChip({ skill }: { skill: string }) {
   const Icon = skillIcons[skill] ?? FiCode;
   return (
     <li>
-      <Button
-        asChild
+      <Badge
         variant="outline"
-        size="sm"
-        className="h-8 cursor-default gap-1.5 rounded-md px-2.5 text-sm font-normal text-foreground/80 shadow-none transition-all hover:-translate-y-px hover:border-foreground/30 hover:bg-accent hover:text-foreground"
+        className="min-h-8 gap-2 rounded-md px-2.5 py-1 text-sm font-normal text-foreground/80"
       >
-        <span>
+        <span className="inline-flex items-center gap-2">
           <Icon className="size-3.5 shrink-0" aria-hidden="true" />
           {skill}
         </span>
-      </Button>
+      </Badge>
     </li>
   );
 }
@@ -96,7 +94,7 @@ export default function Skills() {
       <div className="divide-y divide-border/70 border-y border-border/70">
         {skills.map((category, index) => (
           <Reveal key={category.category} delay={index * 0.05}>
-            <div className="grid gap-2.5 py-3.5 sm:grid-cols-[9rem_1fr] sm:gap-6">
+            <div className="grid gap-3 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6">
               <h3 className="flex items-baseline gap-2 text-base font-medium sm:flex-col sm:gap-0.5">
                 <span className="font-mono text-sm tabular-nums text-muted-foreground">
                   {String(index + 1).padStart(2, "0")}
@@ -109,7 +107,7 @@ export default function Skills() {
                 </span>
               </h3>
               <ul
-                className="flex flex-wrap gap-1.5"
+                className="flex flex-wrap gap-2"
                 aria-label={`${category.category} skills`}
               >
                 {category.items.map((skill) => (

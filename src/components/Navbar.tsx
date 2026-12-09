@@ -59,7 +59,7 @@ export default function Navbar() {
           <nav
             aria-label="Primary navigation"
             data-scrolled={scrolled}
-            className="liquid-nav pointer-events-auto flex min-h-14 items-center gap-3 rounded-none px-3 py-1.5 sm:rounded-full md:gap-4"
+            className="liquid-nav pointer-events-auto flex min-h-14 items-center gap-3 rounded-none px-5 py-1.5 sm:px-4 sm:rounded-full md:gap-4"
           >
             <Link
               href="/"
@@ -86,7 +86,7 @@ export default function Navbar() {
                   <Link
                     href={item.path}
                     aria-current={isActive(item.path) ? "page" : undefined}
-                    className="nav-link flex min-h-9 items-center px-2.5 text-sm"
+                    className="nav-link flex min-h-11 items-center px-2.5 text-sm"
                   >
                     {item.name}
                   </Link>

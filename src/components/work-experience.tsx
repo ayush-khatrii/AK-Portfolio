@@ -116,7 +116,7 @@ export type ExperienceItemProps = {
 
 export function ExperienceItem({ experience }: ExperienceItemProps) {
   return (
-    <div className="space-y-4 py-4">
+    <div className="space-y-4 py-5">
       <div className="not-prose flex flex-wrap items-center gap-x-3 gap-y-1">
         <div className="flex size-6 shrink-0 items-center justify-center">
           {experience.companyLogo ? (
@@ -223,7 +223,7 @@ export function ExperiencePositionItem({
           <div className="relative z-1 mb-1 flex items-start gap-3 text-base">
             <div
               className={cn(
-                "flex size-6 shrink-0 items-center justify-center rounded-lg max-sm:size-5 max-sm:rounded-md",
+                "flex size-6 shrink-0 items-center justify-center rounded-lg",
                 "bg-muted text-muted-foreground",
                 "border border-muted-foreground/15 ring-1 ring-border ring-offset-1 ring-offset-background",
                 "[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
@@ -244,7 +244,7 @@ export function ExperiencePositionItem({
             </div>}
           </div>
 
-          <dl className="relative z-1 flex flex-wrap items-center gap-x-2 gap-y-1 pl-9 text-sm text-muted-foreground max-sm:gap-x-1.5 max-sm:pl-8 max-sm:text-sm">
+          <dl className="relative z-1 flex flex-wrap items-center gap-x-2 gap-y-1 pl-9 text-sm text-muted-foreground max-sm:text-sm">
             {position.employmentType && (
               <>
                 <div>
@@ -291,7 +291,7 @@ export function ExperiencePositionItem({
 
         <CollapsibleContent className="experience-details overflow-hidden">
           {position.description && (
-            <Prose className="pt-2 pl-9 max-sm:pl-8 max-sm:text-sm">
+            <Prose className="pt-3 pl-9 text-base leading-7">
               <ReactMarkdown
                 components={{
                   ul: ({ children, ...props }) => (
@@ -338,7 +338,7 @@ function Prose({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "prose prose-sm max-w-none prose-ncdai prose-zinc dark:prose-invert prose-p:my-2 prose-ul:my-2 prose-ul:list-disc prose-ul:pl-4 prose-li:my-1.5 prose-li:text-foreground/90 max-sm:prose-sm",
+        "prose prose-base max-w-none prose-ncdai prose-zinc dark:prose-invert prose-p:my-2 prose-ul:my-2 prose-ul:list-disc prose-ul:pl-4 prose-li:my-2 prose-li:text-foreground/90",
         className
       )}
       {...props}

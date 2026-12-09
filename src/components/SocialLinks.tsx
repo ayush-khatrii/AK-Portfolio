@@ -115,7 +115,7 @@ export default function SocialLinks({
                     size="icon"
                     style={customStyle}
                     className={cn(
-                      "size-8 shadow-none transition-all hover:-translate-y-px",
+                      "size-11 shadow-none transition-all hover:-translate-y-px",
                       accentFill,
                     )}
                   >
@@ -160,7 +160,7 @@ export default function SocialLinks({
               accentFill,
               isGrid
                 ? "h-auto w-full justify-start gap-2.5 px-3 py-2.5"
-                : "h-8 gap-1.5 px-3 text-sm",
+                : "min-h-11 gap-2 px-3 text-sm",
             )}
           >
             <a

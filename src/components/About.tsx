@@ -11,9 +11,7 @@ export default function About() {
     <AboutProfile />
     <div className="mt-4 flex flex-wrap items-center justify-start gap-3">
       <Button asChild variant="link" className="px-0"><Link href="/about">Know more about me <ExternalLink /></Link></Button>
-      <span className="text-muted-foreground/50">/</span>
-      <span className="text-sm text-muted-foreground">Check out my Resume here:</span>
-      <Button asChild size="sm" variant="outline"><Link href="https://github.com/ayush-khatrii" target="_blank" rel="noopener noreferrer">Resume <ExternalLink /></Link></Button>
+      <Button asChild size="sm" variant="outline"><Link href="/resume-ak.pdf" target="_blank" rel="noopener noreferrer">Résumé <ExternalLink /></Link></Button>
     </div>
   </section>;
 }

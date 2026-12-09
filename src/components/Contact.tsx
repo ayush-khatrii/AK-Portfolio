@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import { Copy, Loader2, Send } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,9 @@ export const ContactForm = ({ onSuccess }: ContactFormProps) => {
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const phoneInput = useRef<HTMLInputElement>(null);
+
 
   const copyEmailToClipboard = async () => {
     try { await navigator.clipboard.writeText(EMAIL_ADDRESS); toast.success("Email address copied!"); }
@@ -29,14 +32,16 @@ export const ContactForm = ({ onSuccess }: ContactFormProps) => {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setError("");
     if (!name.trim() || !email.trim() || !phone.trim() || !message.trim()) {
-      toast.error("Please fill in all fields.");
+      setError("Please fill in all fields.");
       return;
     }
 
     const phoneDigits = phone.replace(/\D/g, "");
     if (phoneDigits.length < 7 || phoneDigits.length > 15) {
-      toast.error("Please enter a valid WhatsApp number with country code.");
+      setError("Enter a WhatsApp number with 7–15 digits, including your country code.");
+      phoneInput.current?.focus();
       return;
     }
 
@@ -54,7 +59,7 @@ export const ContactForm = ({ onSuccess }: ContactFormProps) => {
       });
       const data = await res.json();
       if (!res.ok) {
-        toast.error(data.error || "Something went wrong. Please try again.");
+        setError(data.error || "Your message could not be sent. Please try again.");
         return;
       }
       toast.success(data.message || "Message sent successfully!");
@@ -64,7 +69,7 @@ export const ContactForm = ({ onSuccess }: ContactFormProps) => {
       setMessage("");
       onSuccess?.();
     } catch {
-      toast.error("Failed to send message. Please try again later.");
+      setError("Your message could not be sent. Please try again, or use the email address below.");
     } finally {
       setIsSubmitting(false);
     }
@@ -87,6 +92,7 @@ export const ContactForm = ({ onSuccess }: ContactFormProps) => {
       node: (
         <div className="space-y-1.5">
           <Input
+            ref={phoneInput}
             id={`${formId}-phone`}
             name="phone"
             type="tel"
@@ -111,7 +117,7 @@ export const ContactForm = ({ onSuccess }: ContactFormProps) => {
 
   return (
     <div className="border-t border-border/40">
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} aria-busy={isSubmitting}>
         {fields.map((field, index) => (
           <div key={field.id} className="grid gap-2 border-b border-border/40 py-3 sm:grid-cols-[2rem_7rem_1fr] sm:items-center sm:gap-4">
             <span className="hidden font-mono text-sm text-muted-foreground sm:block">0{index + 1}</span>
@@ -124,6 +130,7 @@ export const ContactForm = ({ onSuccess }: ContactFormProps) => {
           <label htmlFor={`${formId}-message`} className="pt-0 text-sm text-muted-foreground sm:pt-3">Message</label>
           <Textarea id={`${formId}-message`} name="message" placeholder="Your message here..." value={message} onChange={(e) => setMessage(e.target.value)} required rows={4} className="min-h-28 resize-y border-border/40 bg-muted/20 md:text-base focus-visible:border-primary/40" />
         </div>
+        {error && <p role="alert" className="py-3 text-base leading-6 text-foreground">{error}</p>}
         <div className="flex justify-start py-3">
           <Button type="submit" disabled={isSubmitting}>
             {isSubmitting ? <><Loader2 className="animate-spin" />Sending...</> : <><Send />Send Message</>}
