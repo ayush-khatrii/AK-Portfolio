@@ -9,30 +9,29 @@ import Reveal from "@/components/Reveal";
 
 export default function Experience() {
   return (
-    <section id="experience" className="section-shell">
+    <section id="experience" className="py-[var(--section-space)]">
       <Reveal><SectionHeading title="Work Experience" /></Reveal>
-      <Accordion type="single" collapsible className="divide-y divide-border/70 border-y border-border/70">
+      <Accordion type="single" collapsible>
         {work.map((item) => {
           const Icon = item.workId === "freelance-video-editor" ? Film : item.workId === "self-employed" ? CodeXml : BriefcaseBusiness;
           return (
             <AccordionItem
               key={item.workId}
               value={item.workId ?? item.title}
-              className="group/experience relative overflow-hidden border-0 transition-colors data-[state=open]:bg-card/50"
             >
-              <AccordionTrigger className="gap-2.5 px-1 py-3 text-left hover:no-underline press:no-underline sm:gap-3 sm:px-2 data-[state=open]:bg-[linear-gradient(120deg,#ffffff0d,transparent)] [&>svg]:size-7 [&>svg]:rounded-full [&>svg]:bg-secondary [&>svg]:p-1.5 [&>svg]:text-foreground [&[data-state=open]>svg]:bg-primary [&[data-state=open]>svg]:text-primary-foreground">
-                <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-foreground/20 bg-[linear-gradient(140deg,#ffffff14,transparent)]">
+              <AccordionTrigger>
+                <span aria-hidden="true" className="shrink-0">
                   <Icon className="size-4" strokeWidth={1.6} />
                 </span>
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                <span className="grid min-w-0 flex-1 grid-cols-1 text-left sm:grid-cols-[1fr_auto] sm:items-center">
                   <span className="min-w-0">
                     <span className="block text-sm font-semibold leading-snug tracking-tight">{item.position}</span>
-                    <span className="mt-0.5 block text-sm font-normal text-muted-foreground">{item.title}</span>
+                    <span className="block text-sm font-normal text-muted-foreground">{item.title}</span>
                   </span>
                   <span className="shrink-0 text-sm font-normal leading-6 text-muted-foreground">{item.date}</span>
                 </span>
               </AccordionTrigger>
-              <AccordionContent className="px-1 pb-3 pt-0 sm:px-2">
+              <AccordionContent>
                 <div className="grid min-w-0 gap-3 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
                   <div className="min-w-0">
                     <p className="mb-2.5 flex items-center gap-2 text-sm text-muted-foreground"><MapPin aria-hidden="true" className="size-4 shrink-0" />{item.location}</p>
@@ -41,7 +40,7 @@ export default function Experience() {
                       {item.content.map(point => <li key={point} className="pl-1">{point}</li>)}
                     </ul>
                     {item.workId && (
-                      <Button asChild size="sm" className="mt-2 h-8">
+                      <Button asChild>
                         <Link href={`/work/${item.workId}`}>View experience <ArrowUpRight aria-hidden="true" /></Link>
                       </Button>
                     )}
