@@ -18,7 +18,7 @@ export default function SmoothScroll() {
         lerp: 0.085,
         smoothWheel: true,
         syncTouch: false,
-        anchors: { offset: -96 },
+        stopInertiaOnNavigate: true,
         prevent: node => !!node.closest('[data-lenis-prevent], [role="dialog"], [data-radix-scroll-area-viewport]'),
       });
       const tick = (time: number) => lenis.raf(time * 1000);

@@ -29,9 +29,9 @@ export default function FooterWaves() {
       shapes="mixed"
       cellSize={compact ? 6 : 11}
       dotSize={compact ? 0.72 : 0.7}
-      color="#d4ff24"
-      hoverColor="#eaff8b"
-      backgroundColor="#050608"
+      color="#dedede"
+      hoverColor="#ffffff"
+      backgroundColor="#050505"
       speed={0.55}
       scale={1}
       contrast={1}

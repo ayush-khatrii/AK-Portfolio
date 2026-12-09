@@ -36,7 +36,7 @@ function TimelineAnimateRow({
 
   return <li ref={node => { localRowRef.current = node; rowRef(node); }}
     className={cn("relative min-w-0 pl-11 text-left sm:pl-12", !isLast && "pb-5")}>
-    <span ref={indexRef} aria-hidden="true" className="absolute left-0 top-1 flex size-7 items-center justify-center rounded-md border border-border bg-background font-mono text-[10px] text-primary">
+    <span ref={indexRef} aria-hidden="true" className="absolute left-0 top-1 flex size-7 items-center justify-center rounded-md border border-border bg-background font-mono text-sm text-primary">
       {index}
     </span>
     <motion.div style={reduced ? undefined : { opacity, y }} className="min-w-0">

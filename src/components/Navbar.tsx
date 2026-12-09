@@ -64,7 +64,7 @@ export default function Navbar() {
             <Link
               href="/"
               aria-label="Ayush Khatri — Home"
-              className="flex shrink-0 items-center gap-2 text-sm font-medium tracking-tight"
+              className="flex shrink-0 items-center gap-2 text-base font-medium tracking-tight"
               onClick={() => setOpen(false)}
             >
               <Image
@@ -74,7 +74,7 @@ export default function Navbar() {
                 width={32}
                 height={32}
                 preload
-                className="size-8 shrink-0 rounded-full object-cover ring-1 ring-primary/20"
+                className="size-8 shrink-0 rounded-full object-cover grayscale ring-1 ring-primary/20"
               />
               <span>
                 Ayush Khatri<span className="text-primary">.</span>
@@ -86,7 +86,7 @@ export default function Navbar() {
                   <Link
                     href={item.path}
                     aria-current={isActive(item.path) ? "page" : undefined}
-                    className="nav-link flex min-h-9 items-center px-2.5 text-xs"
+                    className="nav-link flex min-h-9 items-center px-2.5 text-sm"
                   >
                     {item.name}
                   </Link>
@@ -146,7 +146,7 @@ export default function Navbar() {
                           >
                             <span
                               aria-hidden="true"
-                              className="font-mono text-[10px] text-muted-foreground"
+                              className="font-mono text-sm text-muted-foreground"
                             >
                               0{index + 1}
                             </span>
@@ -182,7 +182,7 @@ export default function Navbar() {
             <SheetTitle className="text-3xl font-medium tracking-[-0.04em]">
               Start a project
             </SheetTitle>
-            <SheetDescription className="!mt-2 text-sm leading-7">
+            <SheetDescription className="mt-2 text-base leading-7">
               Tell me what you need and how I can reach you. I&apos;ll get back
               to you as soon as possible.
             </SheetDescription>

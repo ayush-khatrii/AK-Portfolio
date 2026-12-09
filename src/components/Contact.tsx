@@ -74,12 +74,12 @@ export const ContactForm = ({ onSuccess }: ContactFormProps) => {
     {
       id: "name",
       label: "Name",
-      node: <Input id={`${formId}-name`} name="name" autoComplete="name" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} required className="h-11 border-border/40 bg-muted/20 text-sm focus-visible:border-primary/40" />,
+      node: <Input id={`${formId}-name`} name="name" autoComplete="name" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} required className="h-11 border-border/40 bg-muted/20 md:text-base focus-visible:border-primary/40" />,
     },
     {
       id: "email",
       label: "Email",
-      node: <Input id={`${formId}-email`} name="email" type="email" autoComplete="email" placeholder="your.email@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="h-11 border-border/40 bg-muted/20 text-sm focus-visible:border-primary/40" />,
+      node: <Input id={`${formId}-email`} name="email" type="email" autoComplete="email" placeholder="your.email@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="h-11 border-border/40 bg-muted/20 md:text-base focus-visible:border-primary/40" />,
     },
     {
       id: "phone",
@@ -99,9 +99,9 @@ export const ContactForm = ({ onSuccess }: ContactFormProps) => {
             minLength={7}
             maxLength={24}
             aria-describedby={`${formId}-phone-hint`}
-            className="h-11 border-border/40 bg-muted/20 text-sm focus-visible:border-primary/40"
+            className="h-11 border-border/40 bg-muted/20 md:text-base focus-visible:border-primary/40"
           />
-          <p id={`${formId}-phone-hint`} className="text-pretty text-xs text-muted-foreground">
+          <p id={`${formId}-phone-hint`} className="text-pretty text-sm text-muted-foreground">
             Include your country code so I can reply on WhatsApp.
           </p>
         </div>
@@ -114,15 +114,15 @@ export const ContactForm = ({ onSuccess }: ContactFormProps) => {
       <form onSubmit={handleSubmit}>
         {fields.map((field, index) => (
           <div key={field.id} className="grid gap-2 border-b border-border/40 py-3 sm:grid-cols-[2rem_7rem_1fr] sm:items-center sm:gap-4">
-            <span className="hidden font-mono text-xs text-muted-foreground/50 sm:block">0{index + 1}</span>
-            <label htmlFor={`${formId}-${field.id}`} className="text-xs text-foreground text-muted-foreground">{field.label}</label>
+            <span className="hidden font-mono text-sm text-muted-foreground sm:block">0{index + 1}</span>
+            <label htmlFor={`${formId}-${field.id}`} className="text-sm text-muted-foreground">{field.label}</label>
             {field.node}
           </div>
         ))}
         <div className="grid gap-2 border-b border-border/40 py-3 sm:grid-cols-[2rem_7rem_1fr] sm:items-start sm:gap-4">
-          <span className="hidden pt-3 font-mono text-xs text-muted-foreground/50 sm:block">04</span>
-          <label htmlFor={`${formId}-message`} className="pt-0 text-xs text-foreground text-muted-foreground sm:pt-3">Message</label>
-          <Textarea id={`${formId}-message`} name="message" placeholder="Your message here..." value={message} onChange={(e) => setMessage(e.target.value)} required rows={4} className="min-h-28 resize-y border-border/40 bg-muted/20 text-sm focus-visible:border-primary/40" />
+          <span className="hidden pt-3 font-mono text-sm text-muted-foreground sm:block">04</span>
+          <label htmlFor={`${formId}-message`} className="pt-0 text-sm text-muted-foreground sm:pt-3">Message</label>
+          <Textarea id={`${formId}-message`} name="message" placeholder="Your message here..." value={message} onChange={(e) => setMessage(e.target.value)} required rows={4} className="min-h-28 resize-y border-border/40 bg-muted/20 md:text-base focus-visible:border-primary/40" />
         </div>
         <div className="flex justify-start py-3">
           <Button type="submit" disabled={isSubmitting}>

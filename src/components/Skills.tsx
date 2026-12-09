@@ -73,7 +73,7 @@ function SkillChip({ skill }: { skill: string }) {
         asChild
         variant="outline"
         size="sm"
-        className="h-7 cursor-default gap-1.5 rounded-md px-2.5 text-xs font-normal text-foreground/80 shadow-none transition-all hover:-translate-y-px hover:border-foreground/30 hover:bg-accent hover:text-foreground"
+        className="h-8 cursor-default gap-1.5 rounded-md px-2.5 text-sm font-normal text-foreground/80 shadow-none transition-all hover:-translate-y-px hover:border-foreground/30 hover:bg-accent hover:text-foreground"
       >
         <span>
           <Icon className="size-3.5 shrink-0" aria-hidden="true" />
@@ -97,13 +97,13 @@ export default function Skills() {
         {skills.map((category, index) => (
           <Reveal key={category.category} delay={index * 0.05}>
             <div className="grid gap-2.5 py-3.5 sm:grid-cols-[9rem_1fr] sm:gap-6">
-              <h3 className="flex items-baseline gap-2 text-sm font-medium sm:flex-col sm:gap-0.5">
-                <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
+              <h3 className="flex items-baseline gap-2 text-base font-medium sm:flex-col sm:gap-0.5">
+                <span className="font-mono text-sm tabular-nums text-muted-foreground">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="flex items-baseline gap-1.5">
                   {category.category}
-                  <span className="font-mono text-[10px] font-normal text-muted-foreground sm:hidden">
+                  <span className="font-mono text-sm font-normal text-muted-foreground sm:hidden">
                     · {category.items.length}
                   </span>
                 </span>

@@ -29,7 +29,7 @@ export default function SectionHeading({
           </span>
         </Heading>
         {meta != null && (
-          <span className="text-xs font-normal text-muted-foreground">{meta}</span>
+          <span className="text-sm font-normal text-muted-foreground">{meta}</span>
         )}
       </div>
       {description && <p className="body-copy mt-2 max-w-xl">{description}</p>}

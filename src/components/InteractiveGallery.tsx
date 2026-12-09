@@ -39,18 +39,18 @@ export default function InteractiveGallery() {
     }} className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-3 [scrollbar-width:thin] sm:gap-4">
       {galleryImages.map(({ src, alt, title }, index) => <figure key={src} className="group w-[78%] shrink-0 snap-start sm:w-[38%] lg:w-[30%]">
         <a href={src} onClick={event => { event.preventDefault(); opener.current = event.currentTarget; setSelected(index); }} aria-label={`Expand ${title}`} className="relative block overflow-hidden rounded-xl border border-border bg-card">
-          <img src={src} alt={alt} loading={index === 0 ? "eager" : "lazy"} className="aspect-[3/4] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.025]" />
+          <img src={src} alt={alt} loading={index === 0 ? "eager" : "lazy"} className="aspect-[3/4] w-full object-cover grayscale transition-transform duration-700 motion-safe:group-hover:scale-[1.025]" />
           <span aria-hidden="true" className="pointer-events-none absolute bottom-4 right-4 flex size-9 items-center justify-center rounded-full border border-foreground/15 bg-background/70 text-foreground backdrop-blur-md"><Expand className="size-3.5" /></span>
         </a>
-        <figcaption className="mt-2.5 flex items-center gap-4 text-sm"><span>{title}</span><span className="font-mono text-[10px] text-muted-foreground">{String(index + 1).padStart(2, "0")}</span></figcaption>
+        <figcaption className="mt-2.5 flex items-center gap-4 text-base"><span>{title}</span><span className="font-mono text-sm text-muted-foreground">{String(index + 1).padStart(2, "0")}</span></figcaption>
       </figure>)}
       <div aria-hidden="true" className="w-[22%] shrink-0 sm:w-[62%] lg:w-[70%]" />
     </div>
     <Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}>
       <DialogContent data-lenis-prevent onCloseAutoFocus={event => { event.preventDefault(); opener.current?.focus(); }} className="max-h-[95dvh] overflow-y-auto bg-card sm:max-w-3xl">
         <DialogTitle>{selected !== null ? galleryImages[selected].title : "Gallery"}</DialogTitle>
-        <DialogDescription>{selected !== null ? galleryImages[selected].alt : ""}</DialogDescription>
-        {selected !== null && <img src={galleryImages[selected].src} alt={galleryImages[selected].alt} className="max-h-[75dvh] w-full rounded-lg object-contain" />}
+        <DialogDescription className="text-base">{selected !== null ? galleryImages[selected].alt : ""}</DialogDescription>
+        {selected !== null && <img src={galleryImages[selected].src} alt={galleryImages[selected].alt} className="max-h-[75dvh] w-full rounded-lg object-contain grayscale" />}
       </DialogContent>
     </Dialog>
   </div>;

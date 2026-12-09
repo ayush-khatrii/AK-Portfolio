@@ -1,5 +1,4 @@
 import { aboutContent } from "@/constants";
-import FooterWaves from "@/components/FooterWaves";
 import SocialLinks from "@/components/SocialLinks";
 
 export default function Footer({ currentYear }: { currentYear: number }) {
@@ -15,7 +14,7 @@ export default function Footer({ currentYear }: { currentYear: number }) {
             {aboutContent.name}
             <span className="text-primary">.</span>
           </p>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="mt-2 text-base text-muted-foreground">
             {aboutContent.role} building thoughtful, dependable digital
             experiences.
           </p>
@@ -28,11 +27,11 @@ export default function Footer({ currentYear }: { currentYear: number }) {
         />
       </div>
 
-      <div className="relative flex flex-wrap items-center justify-between gap-2 border-t border-border/70 px-1 py-4 text-xs text-muted-foreground">
+      <div className="relative flex flex-wrap items-center justify-between gap-2 border-t border-border/70 px-1 py-4 text-sm text-muted-foreground">
         <p>
           © {currentYear} {aboutContent.name}
         </p>
-        <p>Built with curiosity ❤️</p>
+        <p>Built with curiosity</p>
       </div>
     </footer>
   );

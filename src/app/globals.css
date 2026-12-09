@@ -11,38 +11,38 @@
 :root,
 .dark {
   color-scheme: dark;
-  --background: #050608;
-  --foreground: #f4f5ef;
-  --card: #0c0e10;
+  --background: #050505;
+  --foreground: #f4f4f4;
+  --card: #101010;
   --card-foreground: var(--foreground);
-  --popover: #101215;
+  --popover: #181818;
   --popover-foreground: var(--foreground);
-  --primary: #d4ff24;
-  --primary-foreground: #101400;
-  --secondary: #171b13;
-  --secondary-foreground: #e3e9d8;
-  --muted: #131619;
-  --muted-foreground: #a3a79b;
-  --accent: #1c2410;
+  --primary: #dedede;
+  --primary-foreground: #111111;
+  --secondary: #222222;
+  --secondary-foreground: #e8e8e8;
+  --muted: #191919;
+  --muted-foreground: #b8b8b8;
+  --accent: #282828;
   --accent-foreground: var(--primary);
-  --destructive: #ff8c8c;
-  --destructive-foreground: #290707;
-  --success: #b2d66a;
-  --border: #24282a;
-  --input: #343a3b;
+  --destructive: #f3f3f3;
+  --destructive-foreground: #151515;
+  --success: #d0d0d0;
+  --border: #383838;
+  --input: #505050;
   --ring: var(--primary);
   --overlay: #000000b3;
   --mask: #000;
-  --aurora-dark: #172311;
-  --aurora-mid: #6c8a27;
+  --aurora-dark: #202020;
+  --aurora-mid: #838383;
   --aurora-bright: var(--primary);
-  --spotlight: #d4ff2414;
+  --spotlight: #dedede14;
   --surface-shadow: 0 20px 64px -40px #00000080;
-  --chart-1: #121810;
-  --chart-2: #33440e;
-  --chart-3: #637e15;
-  --chart-4: #9fc71c;
-  --chart-5: var(--primary);
+  --chart-1: #2b2b2b;
+  --chart-2: #575757;
+  --chart-3: #828282;
+  --chart-4: #b3b3b3;
+  --chart-5: #e8e8e8;
   --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -136,6 +136,7 @@
   }
   html {
     scroll-padding-top: 6rem;
+    scroll-behavior: smooth;
     /* Full-bleed sections use 100vw; clip the scrollbar-width overflow. */
     overflow-x: clip;
   }
@@ -214,13 +215,44 @@
     padding-block: var(--page-space);
   }
   .eyebrow {
-    @apply font-mono text-[10px] font-normal uppercase tracking-[0.18em] text-muted-foreground sm:text-[11px];
+    @apply font-mono text-sm font-normal uppercase tracking-wider text-muted-foreground;
   }
   .section-title {
     @apply text-3xl font-medium leading-tight tracking-[-0.04em] sm:text-4xl;
   }
   .body-copy {
     @apply text-base leading-7 text-muted-foreground;
+  }
+  .silver-type {
+    color: var(--primary);
+  }
+  @supports (background-clip: text) {
+    .silver-type {
+      background-image: linear-gradient(
+        112deg,
+        #a6a6a6 12%,
+        #dbdbdb 32%,
+        #ffffff 47%,
+        #b5b5b5 57%,
+        #ebebeb 73%,
+        #a6a6a6 90%
+      );
+      background-size: 200% 100%;
+      background-position: 100% 50%;
+      background-clip: text;
+      color: transparent;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .silver-type {
+        animation: silver-sheen 2.4s ease-out both;
+      }
+    }
+  }
+  @media (forced-colors: active) {
+    .silver-type {
+      background: none;
+      color: CanvasText;
+    }
   }
   .site-ambient {
     background: radial-gradient(
@@ -248,13 +280,13 @@
   .liquid-nav,
   .liquid-sheet {
     isolation: isolate;
-    background: #141618;
+    background: #171717;
     box-shadow: 0 12px 36px -20px #000000b3;
   }
   .liquid-nav {
     position: relative;
     border: 0;
-    border-bottom: 1px solid #f4f5ef14;
+    border-bottom: 1px solid #f4f4f414;
     transition: background-color 240ms ease, box-shadow 240ms ease;
   }
   .liquid-nav::before,
@@ -297,15 +329,15 @@
     (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
   ) {
     .liquid-nav {
-      background: #10121499;
+      background: #13131399;
       -webkit-backdrop-filter: blur(28px) saturate(150%);
       backdrop-filter: blur(28px) saturate(150%);
     }
     .liquid-nav[data-scrolled="true"] {
-      background: #101214cc;
+      background: #131313cc;
     }
     .liquid-sheet {
-      background: #101214b8;
+      background: #131313b8;
       -webkit-backdrop-filter: blur(40px) saturate(140%);
       backdrop-filter: blur(40px) saturate(140%);
     }
@@ -323,8 +355,9 @@
   }
 }
 
-.site-content section[id] {
-  scroll-margin-top: 6rem;
+@keyframes silver-sheen {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
 }
 @media (min-width: 640px) {
   :root {
@@ -349,7 +382,7 @@
   .liquid-nav,
   .liquid-nav[data-scrolled="true"],
   .liquid-sheet {
-    background: #141618;
+    background: #171717;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -367,8 +400,8 @@
   .liquid-nav,
   .liquid-nav[data-scrolled="true"],
   .liquid-sheet {
-    background: #101214;
-    border-color: #f4f5ef66;
+    background: #131313;
+    border-color: #f4f4f466;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }

@@ -67,7 +67,7 @@ type Props = {
   items?: Social[];
   /**
    * Background of every link: either a Button variant name ("outline",
-   * "default", "secondary", "ghost", "link") or any CSS color ("#d4ff24").
+   * "default", "secondary", "ghost", "link") or any CSS color ("#dedede").
    */
   backgroundColor?: ButtonVariant | (string & {});
   /** Show the handle under the name (grid variant only) */
@@ -124,7 +124,7 @@ export default function SocialLinks({
                     </a>
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent side="top" className="text-xs">
+                <TooltipContent side="top">
                   {name}
                 </TooltipContent>
               </Tooltip>
@@ -160,7 +160,7 @@ export default function SocialLinks({
               accentFill,
               isGrid
                 ? "h-auto w-full justify-start gap-2.5 px-3 py-2.5"
-                : "h-8 gap-1.5 px-3 text-xs",
+                : "h-8 gap-1.5 px-3 text-sm",
             )}
           >
             <a
@@ -176,7 +176,7 @@ export default function SocialLinks({
               <span className="flex min-w-0 flex-1 flex-col items-start text-left leading-tight">
                 <span className="truncate text-sm font-medium">{name}</span>
                 {isGrid && showHandle && handle && (
-                  <span className="mt-0.5 w-full truncate font-mono text-[10px] font-normal text-muted-foreground">
+                  <span className="mt-0.5 w-full truncate font-mono text-sm font-normal text-muted-foreground">
                     {handle}
                   </span>
                 )}

@@ -14,7 +14,7 @@ export default function AvailabilityBanner() {
     <aside aria-labelledby="availability-title" className="section-shell">
       <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-6">
         <div className="text-left">
-          <Badge variant="outline" className="mb-2 gap-2 border-primary/20 bg-primary/5 text-[10px] font-normal text-primary"><span aria-hidden="true" className="size-1 rounded-full bg-primary" />Available for new projects</Badge>
+          <Badge variant="outline" className="mb-2 gap-2 border-primary/20 bg-primary/5 text-sm font-normal text-primary"><span aria-hidden="true" className="size-1 rounded-full bg-primary" />Available for new projects</Badge>
           <h2 id="availability-title" className="text-2xl font-medium tracking-[-0.035em] sm:text-3xl">Need a website or a developer?</h2>
           <p className="mt-2 max-w-xl text-sm leading-7 text-muted-foreground">I build business websites, full-stack apps, dashboards, and custom AI agents that automate everyday work and fit the way your business runs.</p>
         </div>
