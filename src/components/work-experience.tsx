@@ -68,6 +68,7 @@ export type ExperiencePositionItemType = {
   /** A list of skills associated with the position */
   skills?: string[]
   /** Indicates if the position details are expanded in the UI */
+  alwaysExpanded?: boolean
   isExpanded?: boolean
 }
 
@@ -126,7 +127,7 @@ export function ExperienceItem({ experience }: ExperienceItemProps) {
               aria-hidden
             />
           ) : (
-            <span className="flex size-6 items-center justify-center rounded-full bg-muted text-[10px] font-semibold text-muted-foreground" aria-hidden>{experience.companyName.split(/\s+/).map((word) => word[0]).slice(0, 2).join("")}</span>
+            <span className="flex size-6 items-center justify-center rounded-full bg-muted text-sm font-semibold text-muted-foreground" aria-hidden>{experience.companyName.split(/\s+/).map((word) => word[0]).slice(0, 2).join("")}</span>
           )}
         </div>
 
@@ -146,7 +147,7 @@ export function ExperienceItem({ experience }: ExperienceItemProps) {
         </h3>
 
         {experience.location && (
-          <span className="order-last w-full pl-9 text-xs text-muted-foreground sm:order-none sm:w-auto sm:pl-0 sm:text-sm">
+          <span className="order-last w-full pl-9 text-sm text-muted-foreground sm:order-none sm:w-auto sm:pl-0 sm:text-sm">
             {experience.location}
           </span>
         )}
@@ -156,7 +157,7 @@ export function ExperienceItem({ experience }: ExperienceItemProps) {
             className="flex size-2 shrink-0 items-center justify-center"
             aria-label="Current Employer"
           >
-            <span className="relative inline-flex size-1.5 rounded-full bg-sky-500" />
+            <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
           </span>
         )}
       </div>
@@ -177,6 +178,7 @@ export type ExperiencePositionItemProps = {
 export function ExperiencePositionItem({
   position,
 }: ExperiencePositionItemProps) {
+  const PositionHeader = position.alwaysExpanded ? "div" : CollapsibleTrigger
   const [isOpen, setIsOpen] = useState(position.isExpanded ?? false)
   const chevronsUpDownIconRef = useRef<ChevronsUpDownIconHandle>(null)
 
@@ -204,17 +206,18 @@ export function ExperiencePositionItem({
 
   return (
     <Collapsible
-      open={isOpen}
+      open={position.alwaysExpanded || isOpen}
       onOpenChange={handleOpenChange}
-      disabled={!position.description && !position.detailsHref}
+      disabled={position.alwaysExpanded || (!position.description && !position.detailsHref)}
       asChild
     >
       <div className="group/experience-position relative before:pointer-events-none before:absolute before:bottom-2 before:left-3 before:top-6 before:w-4 before:rounded-bl-md before:border-b before:border-l before:border-border">
-        <CollapsibleTrigger
+        <PositionHeader
           className={cn(
             "group not-prose block w-full cursor-pointer text-left select-none disabled:cursor-default",
             "relative before:absolute before:-top-1 before:-right-1 before:-bottom-1.5 before:left-7 before:rounded-lg hover:before:bg-muted/30",
-            "data-disabled:before:content-none rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            "data-disabled:before:content-none rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            position.alwaysExpanded && "cursor-default before:content-none"
           )}
         >
           <div className="relative z-1 mb-1 flex items-start gap-3 text-base">
@@ -232,16 +235,16 @@ export function ExperiencePositionItem({
               )}
             </div>
 
-            <h4 className="min-w-0 flex-1 font-medium text-balance text-foreground max-sm:text-sm">
+            <h4 className="min-w-0 flex-1 font-medium text-balance text-foreground max-sm:text-base">
               {position.title}
             </h4>
 
-            <div className="shrink-0 text-muted-foreground group-data-disabled:hidden [&_svg]:h-lh [&_svg]:w-4 max-sm:[&_svg]:size-3.5">
+            {!position.alwaysExpanded && <div className="shrink-0 text-muted-foreground group-data-disabled:hidden [&_svg]:h-lh [&_svg]:w-4 max-sm:[&_svg]:size-3.5">
               <ChevronsUpDownIcon ref={chevronsUpDownIconRef} duration={0.15} />
-            </div>
+            </div>}
           </div>
 
-          <dl className="relative z-1 flex flex-wrap items-center gap-x-2 gap-y-1 pl-9 text-sm text-muted-foreground max-sm:gap-x-1.5 max-sm:pl-8 max-sm:text-[11px]">
+          <dl className="relative z-1 flex flex-wrap items-center gap-x-2 gap-y-1 pl-9 text-sm text-muted-foreground max-sm:gap-x-1.5 max-sm:pl-8 max-sm:text-sm">
             {position.employmentType && (
               <>
                 <div>
@@ -284,11 +287,11 @@ export function ExperiencePositionItem({
               </>
             )}
           </dl>
-        </CollapsibleTrigger>
+        </PositionHeader>
 
         <CollapsibleContent className="experience-details overflow-hidden">
           {position.description && (
-            <Prose className="pt-2 pl-9 max-sm:pl-8 max-sm:text-xs">
+            <Prose className="pt-2 pl-9 max-sm:pl-8 max-sm:text-sm">
               <ReactMarkdown
                 components={{
                   ul: ({ children, ...props }) => (
@@ -335,7 +338,7 @@ function Prose({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "prose prose-sm max-w-none prose-ncdai prose-zinc dark:prose-invert prose-p:my-2 prose-ul:my-2 prose-ul:list-disc prose-ul:pl-4 prose-li:my-1.5 prose-li:text-foreground/90 max-sm:prose-xs",
+        "prose prose-sm max-w-none prose-ncdai prose-zinc dark:prose-invert prose-p:my-2 prose-ul:my-2 prose-ul:list-disc prose-ul:pl-4 prose-li:my-1.5 prose-li:text-foreground/90 max-sm:prose-sm",
         className
       )}
       {...props}
