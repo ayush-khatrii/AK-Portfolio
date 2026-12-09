@@ -88,7 +88,7 @@ export default function Skills() {
   const total = skills.reduce((n, c) => n + c.items.length, 0);
 
   return (
-    <section id="skills" className="section-shell">
+    <section id="skills" className="section-shell border-t-0">
       <Reveal>
         <SectionHeading title="Skills" meta={`${total} tools`} />
       </Reveal>
